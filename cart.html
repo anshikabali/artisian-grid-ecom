@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart | Artisian Grid</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .cart-container { max-width: 800px; margin: 50px auto; padding: 20px; color: white; }
+        .cart-item { display: flex; align-items: center; padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.2); }
+        .cart-item img { width: 80px; height: 80px; border-radius: 10px; margin-right: 20px; }
+    </style>
+</head>
+<body>
+
+    <nav class="glass">
+        <a href="index.html" class="logo">ARTISIAN GRID</a>
+    </nav>
+
+    <div class="glass cart-container">
+        <h2>Your Shopping Cart</h2>
+        <div id="cart-list"></div>
+        <h3 style="text-align: right; margin-top: 20px;">Total: <span id="cart-total">Rs. 0</span></h3>
+        
+        <div style="text-align: right; margin-top: 20px;">
+            <a href="index.html" class="btn btn-glass">Keep Shopping</a>
+            <a href="buynow.html" class="btn btn-primary" id="checkout-btn">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <script>
+        // 1. We wrap your code in a function so we can refresh the list easily when an item is deleted
+        function loadCart() {
+            let cart = JSON.parse(localStorage.getItem('artisian_cart')) || [];
+            let list = document.getElementById('cart-list');
+            let total = 0;
+            
+            list.innerHTML = ""; // Clear the list before loading
+
+            if(cart.length === 0) {
+                list.innerHTML = "<p>Your cart is empty.</p>";
+                document.getElementById('checkout-btn').style.display = 'none';
+                document.getElementById('cart-total').innerText = "Rs. 0"; // Reset total to 0
+            } else {
+                document.getElementById('checkout-btn').style.display = 'inline-block';
+                
+                // --- THIS IS WHERE YOUR NEW CODE WAS ADDED ---
+                cart.forEach((item, index) => {
+                    list.innerHTML += `
+                        <div class="cart-item" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                            <div style="display: flex; align-items: center;">
+                                <img src="${item.image}" style="width: 60px; height: 60px; border-radius: 10px; margin-right: 15px;">
+                                <div>
+                                    <h4 style="margin: 0;">${item.title}</h4>
+                                    <p style="margin: 5px 0 0;">${item.price}</p>
+                                </div>
+                            </div>
+                            
+                            <button class="remove-btn" onclick="removeItem(${index})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    total += parseInt(item.price.replace(/[^0-9]/g, ''));
+                });
+                // --- END OF YOUR NEW CODE ---
+
+                document.getElementById('cart-total').innerText = "Rs. " + total.toLocaleString('en-IN');
+            }
+        }
+
+        // 2. This is the function that actually deletes the item when the trash can is clicked
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('artisian_cart')) || [];
+            cart.splice(index, 1); // Remove the specific item
+            localStorage.setItem('artisian_cart', JSON.stringify(cart)); // Save the updated list
+            loadCart(); // Reload the visual list instantly
+        }
+
+        // 3. Run the function when the page first opens
+        loadCart();
+    </script>
+</body>
+</html>

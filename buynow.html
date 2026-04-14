@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout | Artisian Grid</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="glass">
+        <a href="index.html" class="logo">ARTISIAN GRID</a>
+    </nav>
+
+    <div class="glass form-container" style="max-width: 600px;">
+        <h2>Complete Your Purchase</h2>
+        <form action="#">
+            <h3 style="text-align: left; margin-top: 20px;">Delivery Details</h3>
+            <input type="text" placeholder="Full Name" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <textarea placeholder="Full Shipping Address" rows="3" style="width: 100%; padding: 15px; margin-bottom: 15px; border-radius: 15px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.4); outline: none;" required></textarea>
+
+            <h3 style="text-align: left; margin-top: 20px;">Offers & Promo</h3>
+            <input type="text" placeholder="Apply Promo Code">
+
+            <h3 style="text-align: left; margin-top: 20px;">Mode of Payment</h3>
+            <select style="width: 100%; padding: 15px; margin-bottom: 25px; border-radius: 15px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.4); outline: none;">
+                <option>Credit/Debit Card</option>
+                <option>UPI</option>
+                <option>Net Banking</option>
+                <option>Cash on Delivery</option>
+            </select>
+
+            <button class="btn btn-primary" id="pay-btn" style="width: 100%; font-size: 1.2rem; padding: 15px;">Pay Rs. 0</button>
+        </form>
+    </div>
+<script>
+        // 1. Calculate the total (from our previous step)
+        let cart = JSON.parse(localStorage.getItem('artisian_cart')) || [];
+        let total = 0;
+
+        cart.forEach(item => {
+            total += parseInt(item.price.replace(/[^0-9]/g, ''));
+        });
+
+        let payBtn = document.getElementById('pay-btn');
+        
+        if(payBtn) {
+            if(total > 0) {
+                payBtn.innerText = "Pay Rs. " + total.toLocaleString('en-IN');
+            } else {
+                payBtn.innerText = "Cart is Empty";
+                payBtn.disabled = true; 
+                payBtn.style.opacity = "0.5";
+            }
+        }
+
+        // --- NEW PAYMENT LOGIC ---
+        payBtn.addEventListener('click', function(event) {
+            event.preventDefault(); // Prevents the page from refreshing instantly
+
+            // Get the values the user typed in
+            let name = document.getElementById('checkout-name').value;
+            let phone = document.getElementById('checkout-phone').value;
+            let address = document.getElementById('checkout-address').value;
+
+            // Check if any required fields are empty
+            if(name.trim() === "" || phone.trim() === "" || address.trim() === "") {
+                alert("Please fill in your Name, Phone Number, and Shipping Address before paying.");
+                return; // Stop the code here so they can't proceed
+            }
+
+            // Simulate a payment processing state
+            payBtn.innerText = "Processing Payment...";
+            payBtn.disabled = true;
+
+            // Wait 1.5 seconds to make it feel like a real transaction, then finish
+            setTimeout(() => {
+                alert("Payment Successful! 🎉\nThank you for your order, " + name + ".");
+                
+                // Empty the cart from the browser's memory
+                localStorage.removeItem('artisian_cart');
+                
+                // Send the user back to the home page (or gallery)
+                window.location.href = "index.html"; 
+            }, 1500);
+        });
+    </script>
+</body>
+</html>    

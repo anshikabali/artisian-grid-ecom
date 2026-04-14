@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Artisian Grid</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="glass form-container">
+        <h2>LOGIN</h2>
+        <form id="loginForm">
+            <input type="email" id="loginEmail" placeholder="Email" required>
+            <input type="password" id="loginPassword" placeholder="Password" required>
+            <button type="submit" class="btn btn-primary">LOGIN</button>
+        </form>
+        
+        <p>OR</p>
+        <button class="btn btn-google" onclick="continueWithGoogle()">
+            <i class="fab fa-google"></i> Continue with Google
+        </button>
+        
+        <p style="margin-top: 20px;">
+            <a href="signup.html" style="color: var(--text-main);">Create new account</a>
+        </p>
+    </div>
+
+    <script>
+        // --- 1. NORMAL LOGIN LOGIC ---
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Stops the page from refreshing
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Look into our Local Storage "database" for existing users
+            let users = JSON.parse(localStorage.getItem('artisian_users')) || {};
+            
+            // Check if the email exists in our database
+            if (users[email]) {
+                // Check if password matches
+                if (users[email] === password) {
+                    alert("Login successful! Welcome back.");
+                    window.location.href = 'index.html'; // Send to home page
+                } else {
+                    alert("Incorrect password. Please try again.");
+                }
+            } else {
+                // If email is not found
+                alert("Account does not exist. Please create a new account first!");
+            }
+        });
+
+        // --- 2. GOOGLE LOGIN LOGIC ---
+        function continueWithGoogle() {
+            /* * Note: Real Google Login requires a backend (like Firebase or Node.js).
+             * For this frontend template, we are simulating a successful login!
+             */
+            alert("Google authentication successful! Logging you in...");
+            window.location.href = 'index.html'; // Send to home page
+        }
+    </script>
+
+</body>
+</html>

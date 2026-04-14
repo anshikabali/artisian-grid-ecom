@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Artisian Grid | Details</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .detail-container {
+            display: flex;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 30px;
+            align-items: flex-start;
+        }
+        .detail-image { width: 50%; border-radius: 15px; }
+        .detail-info { width: 50%; color: rgb(12, 10, 10); }
+    </style>
+</head>
+<body>
+
+    <nav class="glass">
+        <a href="index.html" class="logo">ARTISIAN GRID</a>
+        <div class="nav-icons">
+            <a href="cart.html" style="margin-right: 15px; color: inherit; text-decoration: none;">
+                <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+            <a href="index.html" style="color: inherit; text-decoration: none;">Back to Gallery</a>
+        </div>
+    </nav>
+
+    <div class="glass detail-container">
+        <img id="art-image" class="detail-image" src="" alt="Artwork">
+        
+        <div class="detail-info">
+            <h1 id="art-title">Loading...</h1>
+            <h2 id="art-price"></h2>
+            
+            <p><strong>Medium:</strong> <span id="art-medium"></span></p>
+            <p><strong>Size:</strong> <span id="art-size"></span></p>
+            
+            <p style="margin-top: 20px;" id="art-desc"></p>
+            
+            <div style="display: flex; gap: 15px; margin-top: 30px; width: 100%;">
+                <button type="button" class="btn btn-glass" style="flex: 1; font-size: 1.1rem; border: 1px solid rgba(12,10,10,0.3); color: rgb(12, 10, 10);" onclick="addToCart()">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+                <button type="button" class="btn btn-primary" style="flex: 1; font-size: 1.1rem;" onclick="buyNow()">
+                    Buy Now
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // 1. Create your "Database"
+        const products = {
+            "1": {
+                title: "Intricate Eye Doodles",
+                price: "Rs. 2,500",
+                medium: "Original Ink Drawing / Zentangle",
+                size: "9\" x 12\"",
+                desc: "A mesmerizing and detailed pen-and-ink drawing of a stylized eye, adorned with intricate dot work and swirling zentangle patterns. This striking piece captures the beauty of precision and expressive line art.",
+                image: "public/Contamporary Mand Eye.jpeg"
+            },
+            "2": {
+                title: "Floral Moon Line Art",
+                price: "Rs. 2,500",
+                medium: "Ink and pencil on paper",
+                size: "11\" x 14\"",
+                desc: "A beautiful, detailed perspective sketch of a historic building featuring intricate line work.",
+                image: "public/Floral Moon LIne Art.jpeg" 
+            },
+            "3": {
+                title: "Wine Glass Dancer Art",
+                price: "Rs. 3,000",
+                medium: "Contemporary Ink Art / Illustrative",
+                size: "9\" x 12\"",
+                desc: "A charming hand-drawn illustration featuring a graceful silhouette inside a wine glass, with the base filled with elaborate, flowing patterns. This playful yet sophisticated artwork is perfect for a modern art collection.",
+                image: "public/Glass wine art.jpeg" // Added to match index.html
+            },
+            "4":{
+                title: "Charcoal Silhouette Portrait",
+                price: "Rs. 1,999",
+                medium: "Physical Art / Charcoal Drawing",
+                size: "11\" x 14\"",
+                desc:"A striking and emotive silhouette portrait rendered in rich, deep charcoal. The artwork is photographed resting against a clean, white marble surface, highlighting the raw texture of the heavy-weight art paper.",
+                image:"public/Charcoal Portrait.jpeg"
+            },
+            "5":{
+                title:"Anatomay and thread concept art",
+                price:"Rs. 1,499",
+                medium:"Conceptual Line Art / Emotional Anatomy Illustration",
+                size:"11\" x 14\"",
+                desc:"An expressive illustration symbolizing emotional connection, vulnerability, and the unseen threads that bind us. The anatomical form combined with the red thread creates a powerful contrast between structure and emotion.",
+                image:"public/Anatoamy and Thread Concept Art.jpeg"
+            },
+            "6":{
+                title:"Geomatric Potrait",
+                price:"Rs. 2,499",
+                medium:"Surreal Portrait Sketch / Concept Art",
+                size:"11\" x 14\"",
+                desc:"A surreal portrait symbolizing inner vision, identity, and emotional perception beyond sight. The blindfold contrasts with blooming florals, representing beauty, strength, and unseen awareness.",
+                image:"public/Geometric Portrait.jpeg"
+            },
+            "7":{
+                title:"Line Art Figure",
+                price:"Rs. 1699",
+                medium:"/Physical ArtSurreal Illustration",
+                size:"11\" x 14\"",
+                desc:"A stunning fusion of portraiture and cosmic elements, where the subject's silhouette blends seamlessly into a galaxy of stars and nebulas.",
+                image:"public/Line Art Figure.jpeg"
+            },
+            "8":{
+                title:"Introspective Hooded Figure",
+                price:"Rs. 1,899",
+                medium:"Graphite pencil on sketchbook paper",
+                size:"A5 (approx. 5.8\" x 8.3\")",
+                desc:"A raw and emotive pencil sketch capturing a quiet, moody moment of a seated figure in a hoodie. The rough, expressive lines give the piece an authentic, underground feel.",
+                image:"public/Introspective Hooded Figure.jpeg"
+            },
+            "9":{
+                title:"Colorful Dual Eyes",
+                price:"Rs. 2,200",
+                medium:"Gouache and gel pen on paper",
+                size:"A5",
+                desc:"A striking, colorful depiction of two sets of eyes, contrasting warm and cool tones, highlighted with intricate gel pen details.",
+                image:"public/Vibrant Dual Vision.jpeg"
+            },
+            "10":{
+                 title:"Half Sunflower Mandala",
+                 price:"Rs. 1,500",
+                 medium:"Fine liner ink on sketchbook paper",
+                 size:"A5",
+                 desc:"A highly detailed, meticulously lined half-sunflower against a textured dash background.",
+                 image:"public/Half Sunflower Mandala.jpeg"
+            },
+            "11":{
+                title:"Floral Eye Sketch",
+                price:"Rs. 1,200",
+                medium:"Pencil and fine liner on paper",
+                size:"A5",
+                desc:"A surreal, light sketch combining floral elements with observant eyes, blending nature and perception.",
+                image:"public/Floral Eye Sketch.jpeg"
+            },
+            "12":{
+                title:"Crimson Blossom Face",
+                price:"Rs. 2,100",
+                medium:"Ink and acrylic on paper",
+                size:"A5",
+                desc:"A mixed-media piece featuring elegant continuous line art over bold, abstract painted circles in deep crimson and brown.",
+                image:"public/Line Art Face with Painted Circles.jpeg"
+            },
+            "13":{
+                title:"A Women Blooming Mind",
+                price:"Rs. 1,800",
+                mediun:"Fine liner ink on sketchbook paper",
+                size:"A5",
+                desc:"A beautiful side-profile portrait featuring intricate, highly detailed blooming flowers forming the subject's hair.",
+                image:"public/Profile with Flower Hair.jpeg"
+            },
+            "14":{
+                title:"The Rose Stem Silhouette",
+                price:"Rs. 1,600",
+                medium:"Black ink marker on paper",
+                size:"A5",
+                desc:"A clever optical illusion design using negative space to form a face out of a thick black rose stem.",
+                image:"public/The Rose Stem Silhouette.jpeg"
+            },
+            "15":{
+                title:"Zentangle Woman Portrait",
+                price:"Rs. 2,500",
+                medium:"Fine liner ink on sketchbook pape",
+                size:"A4",
+                desc:"A stunning, complex portrait filled with intricate zentangle and mandala patterns flowing through the hair and background.",
+                image:"public/Zentangle Woman Portrait.jpeg"
+            },
+            "16":{
+                title:"Woman in Mandala Dress",
+                price:"Rs. 2,400",
+                medium:"Fine liner ink on sketchbook paper",
+                size:"A4",
+                desc:"A graceful depiction of a woman's back adorned in an extravagant, flowing gown made entirely of detailed mandala patterns.",
+                image:"public/Woman in Mandala Dress.jpeg"
+            },
+            "17":{
+                title:"Woman with Patterned Turban",
+                price:"Rs. 2,300",
+                medium:"Fine liner ink on sketchbook paper",
+                size:"A4",
+                desc:"A striking profile portrait of a woman wearing a large, elegantly wrapped turban filled with geometric and abstract patterns.",
+                image:"public/Woman with Patterned Turban.jpeg"
+            },
+            "18":{
+                title:"Jolly Ink Santa",
+                price:"Rs. 1,500",
+                medium:"Black ink marker on sketchbook paper",
+                size:"A5",
+                desc:"A stylized, high-contrast ink drawing of a classic, laughing Santa Claus with dynamic line work and heavy shading.",
+                image:"public/Jolly Ink Santa.jpeg"
+            },
+            // --- DIGITAL ART ADDITIONS BELOW ---
+            "26":{
+                title:"Universe Within Reach",
+                price:"Rs. 1,800",
+                medium:"Digital Illustration / Concept Art",
+                size:"High-Res Digital Download (4K)",
+                desc:"A striking digital composite of a hand silhouette acting as a dimensional portal into a starry, rendered cosmic landscape.",
+                image:"public/Universe Within Reach.jpeg"
+            },
+            "27":{
+                title:"Cosmic Connection",
+                price:"Rs. 2,100",
+                medium:"Digital Painting / Sci-Fi Fantasy",
+                size:"High-Res Digital Download (4K)",
+                desc:"A digitally painted homage to classic art, featuring two heads reaching across a glowing, particle-simulated cosmic rift.",
+                image:"public/Cosmic Connection.jpeg"
+            },
+            "28":{
+                title:"Infinite Geometric Mandala",
+                price:"Rs. 2,500",
+                medium:"Vector Art / Generative Design",
+                size:"Scalable Vector Graphics (SVG, High-Res PNG)",
+                desc:"A precision-crafted digital mandala, utilizing algorithmic geometry and crisp vector lines to create a hypnotic, repeating pattern.",
+                image:"public/Infinite Geometric Mandala.jpeg"
+            },
+            "29":{
+                title:"Solitude Under the Moon",
+                price:"Rs. 2,300",
+                medium:"Digital Drawing / Surrealism",
+                size:"High-Res Digital Download (5K)",
+                desc:"A seamless digital blend of human anatomy and nature, where a face mathematically morphs into the intricate, digitally painted roots of an ancient tree.",
+                image:"public/Solitude Under the Moon.jpeg"
+            },
+            "30":{
+                title:"Rooted in Nature",
+                price:"Rs. 1,900",
+                medium:"Digital Stippling / Procreate",
+                size:"High-Res Digital Download (4K)",
+                desc:"An atmospheric digital illustration created with custom stippling brushes, depicting a solitary figure before a massively glowing, rendered moon.",
+                image:"public/Rooted in Nature.jpeg"
+            },
+            "31":{
+                title:"Cosmic Mind Profile",
+                price:"Rs. 2,200",
+                medium:"Digital Mixed Media",
+                size:"High-Res Digital Download (4K)",
+                desc:"A visually stunning digital composite blending a sharp profile silhouette with a high-resolution, procedurally generated galaxy.",
+                image:"public/Cosmic Mind Profile.jpeg"
+            },
+            "32":{
+                title:"The Intense Gaze",
+                price:"Rs. 1,899",
+                medium:"Digital Charcoal / Raster Art",
+                size:"High-Res Digital Download (4K)",
+                desc:"A moody, highly realistic digital portrait simulating raw charcoal textures, focusing on a deep, expressive gaze and cybernetic shadows.",
+                image:"public/The Intense Gaze.jpeg"
+            },
+            "33":{
+                title:"Vintage Lens",
+                price:"Rs. 1,700",
+                medium:"Digital Line Art / Technical Illustration",
+                size:"Scalable Vector Graphics (SVG, High-Res PNG)",
+                desc:"A meticulously detailed digital line illustration of a classic vintage camera, bridging the gap between analog history and digital creation.",
+                image:"public/Vintage Lens.jpeg"
+            },
+            "34":{
+                title:"Illuminated Idea",
+                price:"Rs. 1,600",
+                medium:"Digital Illustration / Concept Art",
+                size:"Digital Illustration / Concept Art",
+                desc:"A conceptual digital artwork featuring a hand holding a lightbulb filled with a glowing, self-contained holographic universe.",
+                image:"public/Illuminated Ideas.jpeg"
+            },
+            "35":{
+                title:"",
+                price:"",
+                medium:"",
+                size:"",
+                desc:"",
+                image:""
+            }
+        };
+
+        // 2. Read the URL to find out which ID was clicked
+        const urlParams = new URLSearchParams(window.location.search);
+        const clickedId = urlParams.get('id'); 
+
+        // 3. Find that product in our database
+        const selectedProduct = products[clickedId];
+
+        // 4. Inject the data into the HTML
+        if (selectedProduct) {
+            document.getElementById('art-title').textContent = selectedProduct.title;
+            document.getElementById('art-price').textContent = selectedProduct.price;
+            document.getElementById('art-medium').textContent = selectedProduct.medium;
+            document.getElementById('art-size').textContent = selectedProduct.size;
+            document.getElementById('art-desc').textContent = selectedProduct.desc;
+            document.getElementById('art-image').src = selectedProduct.image;
+        } else {
+            document.getElementById('art-title').textContent = "Artwork not found";
+            document.getElementById('art-image').style.display = 'none';
+        }
+
+        // --- UPDATED: LOCAL STORAGE "DATABASE" LOGIC ---
+
+        // Function to save the item to Local Storage Database
+        function addToCart() {
+            if (!selectedProduct) return;
+            
+            // Look into browser memory. If no cart exists, create a new empty list []
+            let cart = JSON.parse(localStorage.getItem('artisian_cart')) || [];
+            
+            // Add the clicked product to the list
+            cart.push(selectedProduct);
+            
+            // Save the list back into browser memory
+            localStorage.setItem('artisian_cart', JSON.stringify(cart));
+            
+            alert(selectedProduct.title + " has been added to your cart!");
+        }
+
+        // Function to add to cart AND instantly go to checkout
+        function buyNow() {
+            addToCart(); // First save it to the database
+            window.location.href = 'buynow.html'; // Then go to checkout
+        }
+    </script>
+
+</body>
+</html>
