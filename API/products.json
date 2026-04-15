@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Contemporary Mand Eye",
+    "price": "Rs. 4,999",
+    "image": "images/eye-art.jpg"
+  },
+  {
+    "title": "Wine Glass Dancer Art",
+    "price": "Rs. 6,500",
+    "image": "images/wine-glass.jpg"
+  },
+  {
+    "title": "Geometric Pastels",
+    "price": "Rs. 3,000",
+    "image": "images/pastel.jpg"
+  },
+  {
+    "title": "Classic Portrait",
+    "price": "Rs. 8,500",
+    "image": "images/portrait.jpg"
+  }
+]
